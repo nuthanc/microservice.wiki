@@ -1,7 +1,5 @@
 # Insights from Microservice course
 
-* I need to explain my project
-
 ### What is it?
 * Ticketing App
 * Microservice Application with Events between Services
