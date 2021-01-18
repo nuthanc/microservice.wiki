@@ -1,3 +1,4 @@
+```yml
 apiVersion: skaffold/v2alpha3
 kind: Config
 deploy:
@@ -18,3 +19,4 @@ build:
         manual:
           - src: 'src/**/*.ts'
             dest: .
+```
