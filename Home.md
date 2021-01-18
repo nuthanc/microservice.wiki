@@ -50,3 +50,6 @@
 * **PaymentCreatedPublisher** in payments
 * **ExpirationCompleteListener** in orders
 * **ExpirationCompletePublisher** in expiration
+
+### Versioning to avoid Concurrency
+* Used version field to avoid Concurrency(out of order events)
