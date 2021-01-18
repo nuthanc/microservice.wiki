@@ -1,3 +1,4 @@
+```sh
 # https://ticketing.dev/api/users/currentuser 
 
 # POST https://ticketing.dev/api/users/signup
@@ -47,3 +48,4 @@
 # content-type: application/json
 
 # {}
+```
