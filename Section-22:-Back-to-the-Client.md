@@ -2,4 +2,4 @@
 * More details in **Ticketing wiki and Udemy course for contents**
 
 ### Overview:
-* For handling id, wildcard of [] is used
+* For handling id in NextJS, wildcard of [] is used
