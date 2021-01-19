@@ -1,5 +1,6 @@
 # Microservices with Node JS and React
 
+## Section 1: Fundamental Ideas Around Microservices
 ### What is a Microservice
 * Diagram link: https://app.diagrams.net/#Uhttps%3A%2F%2Fraw.githubusercontent.com%2FStephenGrider%2Fmicroservices-casts%2Fmaster%2Fdiagrams%2F01%2F02.drawio
 * D 1,2,3: Monolith
@@ -69,6 +70,7 @@
   * D 10-refine: Not 100% duplication due to this Requirement Refinement
   * D 14-pricing: Price is not a cause for concern
 
+## Section 2: A Mini-Microservices App
 ### App Overview
 * Diagram Link: https://app.diagrams.net/#Uhttps%3A%2F%2Fraw.githubusercontent.com%2FStephenGrider%2Fmicroservices-casts%2Fmaster%2Fdiagrams%2F02%2Fdiagrams.drawio
 * D 2-dis:
@@ -89,7 +91,8 @@
 * D 12-react:
 * Rest of the details in blog client README 
 
-## Lessons from App#1
+## Section 5: Architecture of Multi-Service Apps
+### Lessons from App#1
 ### Big Ticket Items
 * Diagram link: https://app.diagrams.net/?mode=github#Uhttps%3A%2F%2Fraw.githubusercontent.com%2FStephenGrider%2Fmicroservices-casts%2Fmaster%2Fdiagrams%2F05%2F01.drawio
 * D 1-take: Lessons from App#1
