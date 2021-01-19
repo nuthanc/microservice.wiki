@@ -1,5 +1,7 @@
 # Insights from Microservice course
 
+* Check Udemy for this course for the contents
+
 ### What is it?
 * Ticketing App
 * Microservice Application with Events between Services
