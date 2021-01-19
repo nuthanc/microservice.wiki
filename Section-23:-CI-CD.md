@@ -1,5 +1,5 @@
 * This page is just **describing in my own words**
-* More details in **Ticketing wiki** and **Udemy course**
+* More details in **Ticketing wiki** and **Udemy course for contents**
 
 ### Workflow
 * Code changes in branch other than master
