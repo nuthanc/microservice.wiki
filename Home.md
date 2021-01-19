@@ -1,6 +1,7 @@
 # Insights from Microservice course
 
-* Check Udemy for this course for the contents
+* Section pages are just for **describing in my own words**
+* More details in **Ticketing wiki and Udemy course for contents**
 
 ### What is it?
 * Ticketing App
