@@ -70,3 +70,16 @@
 
 ### Versioning to avoid Concurrency
 * Used version field to avoid Concurrency(out of order events)
+
+### Files and Directories required to start
+* package.json using npm init -y
+* src dir containing index.ts and app.ts(Why this separation? for tests?)
+* 
+
+### Ticket Model
+* title
+* price
+* id
+
+### What is stored in each service's database
+* In tickets service, 
