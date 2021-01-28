@@ -73,13 +73,28 @@
 
 ### Files and Directories required to start
 * package.json using npm init -y
-* src dir containing index.ts and app.ts(Why this separation? for tests?)
-* 
+* src dir containing index.ts and app.ts(Why this separation? For tests)
+* Separate folders for routes, models, events, mocks, errors, and middlewares(In common dir)
 
-### Ticket Model
+### Ticket Model in tickets service
 * title
 * price
+* userId
+#### While storing
 * id
+* version
+* orderId (optional)
 
-### What is stored in each service's database
-* In tickets service, 
+### Order Model
+* ticketId
+* status
+#### While storing
+* orderId
+
+### Flow when Ticket is created
+* Ticket is created by an User after authentication by specifying the title and price
+* Then the ticket is stored in the database
+* ticket:created event published using TicketCreatedPublisher
+* Subscribers for ticket:created event are orders:- TicketCreatedListener
+* Orders will store id(of ticket), title, and price(Check what fields are relevant)
+
