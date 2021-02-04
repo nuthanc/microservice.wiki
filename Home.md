@@ -14,6 +14,10 @@
 
 ### App Demo
 * In the index page, all the tickets are listed
+  * This is from Next's index.js page
+  * tickets are fetched in the getInitialProps(request to /api/tickets)
+  * getInitialProps will be called automatically while Next is trying to render our App on the server
+  * In the LandingPage component, we iterate over the tickets and render each ticket's title, price and link
 * In the Header, we have Sell Tickets, My Orders, Sign In
 * When the User clicks on Sell Tickets, it redirects to /tickets/new where Title and Price should be provided
 * After a Ticket is created, it redirects to the index page
