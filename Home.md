@@ -10,7 +10,19 @@
 * Users can buy the ticket by placing an order
 * After placing an order, you can either pay for that ticket or cancel it
 * After selecting and placing an order, there is a timer to pay for that ticket as that ticket is reserved
-* If you don't pay within that time, the order becomes cancelled and the ticket is unreserved
+* If you don't pay within that time, the order becomes canceled and the ticket is unreserved
+
+### App Demo
+* In the index page, all the tickets are listed
+* In the Header, we have Sell Tickets, My Orders, Sign In
+* When the User clicks on Sell Tickets, it redirects to /tickets/new where Title and Price should be provided
+* After a Ticket is created, it redirects to the index page
+* Other Users can try to buy the ticket by clicking on View for the corresponding ticket in the index page
+* After clicking on View, it redirects to tickets/<ticketId>, where you can purchase the ticket
+* By clicking on Purchase, the User is directed to /orders/<orderId>
+* The timer will be running in the background after being to that page
+* If the User click on Pay and pays within the Timer expires, the ticket is purchased and it appears in the /orders page
+* The ticket also disappears from the index page
 
 ### Technologies used
 * NextJS: For server-side rendering
