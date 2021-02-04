@@ -114,3 +114,8 @@
 * Subscribers for ticket:created event are orders:- TicketCreatedListener
 * Orders will store id(of ticket), title, and price(Check what fields are relevant)
 
+### NextJS flow
+* Inspect URL of the incoming request. Determine set of components to show
+* Call those component's getInitialProps static method
+* Render each component with data from getInitialProps one time
+* Assemble HTML from all components, send back response
