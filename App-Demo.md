@@ -11,8 +11,8 @@
 * When the User clicks on Sell Tickets, it redirects to /tickets/new where Title and Price should be provided
 * After a Ticket is created, it redirects to the index page
 * Other Users can try to buy the ticket by clicking on View for the corresponding ticket in the index page
-* After clicking on View, it redirects to tickets/<ticketId>, where you can purchase the ticket
-* By clicking on Purchase, the User is directed to /orders/<orderId>
+* After clicking on View, it redirects to tickets/[ticketId], where you can purchase the ticket
+* By clicking on Purchase, the User is directed to /orders/[orderId]
 * The timer will be running in the background after being to that page
 * If the User click on Pay and pays within the Timer expires, the ticket is purchased and it appears in the /orders page
 * The ticket also disappears from the index page
