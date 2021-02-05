@@ -7,7 +7,8 @@
   * In the LandingPage component, we iterate over the tickets and render each ticket's title, price and link
 * In the Header, we have Sell Tickets, My Orders and Sign Out
   * To have a common header in all the pages, we use Header in _app.js and all the other components are wrapped within the Header
-  * If the user isn't logged in, the Header shows only Sign Up(/auth/signup) and Sign In(/auth/signin)
+  * If the user isn't logged in, the Header shows only Sign Up(/auth/signup in client) and Sign In(/auth/signin in client)
+  * More details in **Auth-flow**
 * When the User clicks on Sell Tickets, it redirects to /tickets/new where Title and Price should be provided
 * After a Ticket is created, it redirects to the index page
 * Other Users can try to buy the ticket by clicking on View for the corresponding ticket in the index page
