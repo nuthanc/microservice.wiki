@@ -17,6 +17,7 @@
 * Check for existing User in database
   * If User exists send BadRequestError(Status code of 400)
 * Save User in database
+  * The password is hashed while saving in Pre-save hook
 * Generate JWT using jwt.sign
 ```ts
 const userJwt = jwt.sign(
