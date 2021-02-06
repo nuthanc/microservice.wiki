@@ -11,12 +11,12 @@
   * More details in **Auth-flow**
 * When the User clicks on Sell Tickets, it redirects to /tickets/new where Title and Price should be provided
 * After a Ticket is created, it redirects to the index page
-  * Behind the scenes, the ticket is saved in db
+  * Behind the scenes, the ticket is **saved in db**
     * While building, it gets userId from req.currentUser.id 
     * While storing, it gets version property added automatically by mongoose's update-if-current plugin
-  * After the ticket is saved, *TicketCreatedPublisher* publishes TicketCreatedEvent with subject as 'ticket:created'
-  * The listener for this event is Orders service(using TicketCreatedListener)
-  * The TicketCreatedListener pulls out id, title and price of the ticket and stores it in db
+  * After the ticket is saved, **TicketCreatedPublisher** publishes TicketCreatedEvent with properties id(ticket), title, price, userId and version
+  * The listener for this event is **Orders service**(using **TicketCreatedListener** which starts listening in index.ts)
+  * The **orders TicketCreatedListener's** onMessage pulls out id, title and price of the ticket and stores it in db
     * While storing, it adds version and isReserved properties
   * After this, it sends an ack message(Ack to NATS that event received)
 * Other Users can try to buy the ticket by clicking on View for the corresponding ticket in the index page
@@ -27,8 +27,23 @@
   * It checks whether the ticket is reserved or not. If it's reserved, then throws a BadRequestError
   * If it's not reserved, an expiration date is calculated for this Order
   * Order is built with userId, status, expiresAt and the clicked ticket
-  * Then while storing, version is automatically added
-  * After saving in the db, *OrderCreatedPublisher* publishes OrderCreatedEvent with subject as 'order:created'
+  * Then while storing, version is automatically added and is **saved in db**
+  * After saving in the db, **OrderCreatedPublisher** publishes OrderCreatedEvent with properties id(order),status, userId, expiresAt, ticket(object containing id and price) and version
+  * The listeners for this event are **Tickets, Payments and Expiration services**(using **OrderCreatedListener** which starts listening in index.ts)
+    * The **tickets OrderCreatedListener's** onMessage pulls out id of ticket
+      * Using that id, the ticket is fetched from the db
+      * If there is no ticket, an Error is thrown
+      * Else the ticket sets its orderId property(This marks the ticket as being reserved) and is saved to the db
+      * Then **TicketUpdatedPublisher** publishes TicketUpdatedEvent with properties id(ticket), title, price, userId, orderId and version
+      * The listener for this event is **Orders service**(using **TicketUpdatedListener** which starts listening in index.ts) 
+      * The **orders TicketUpdatedListener's** onMessage provides data to ticket model's(ticket model in orders service) findByEvent
+        * The findByEvent method pulls out id and version and assigns to event object
+        * Then using this id(event.id) and version(event.version - 1), the ticket is fetched from the db and returned
+      * If ticket is not found, an Error is thrown
+      * Else the title and price is pulled out of the data and is set on the ticket
+      * The ticket is saved in the db and ack message is sent
+    * The **payments OrderCreatedListener's** onMessage pulls out id of order, price, status, userId and version and builds an order
+
 * The timer will be running in the background after being to that page
 * If the User click on Pay and pays within the Timer expires, the ticket is purchased and it appears in the /orders page
 * The ticket also disappears from the index page
