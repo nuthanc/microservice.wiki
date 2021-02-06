@@ -43,7 +43,8 @@
       * Else the title and price is pulled out of the data and is set on the ticket
       * The ticket is saved in the db and ack message is sent
     * The **payments OrderCreatedListener's** onMessage pulls out id of order, price, status, userId and version and builds an order
-
+      * The order is **saved in db** and ack message is sent
+    * The **expiration OrderCreatedListener's** *continue from here*
 * The timer will be running in the background after being to that page
 * If the User click on Pay and pays within the Timer expires, the ticket is purchased and it appears in the /orders page
 * The ticket also disappears from the index page
