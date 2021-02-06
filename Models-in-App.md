@@ -24,3 +24,10 @@
 ##### While storing
 * version
 * isReserved (created using ticketSchema.methods)
+
+### Order Model in payments service
+* id(order)
+* price(ticket)
+* status
+* userId
+* version
