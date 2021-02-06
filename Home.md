@@ -57,8 +57,12 @@
 * orderId (optional)
 
 ### Order Model
-* ticketId
+* ticket(ref feature)
+  * **Only ticketId could have been passed, but the whole ticket document was passed for Type Checking**
+  * But internally, Order model stores only the ticketId
 * status
+* expiresAt
+* userId
 ##### While storing
 * orderId
 
