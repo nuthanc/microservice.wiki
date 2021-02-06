@@ -41,6 +41,8 @@
 
 ### Versioning to avoid Concurrency
 * Used version field to avoid Concurrency(out of order events)
+* This is generally required for **Update events**
+* For **Create events**, it doesn't matter in which order the ticket is created
 
 ### Files and Directories required to start
 * package.json using npm init -y
