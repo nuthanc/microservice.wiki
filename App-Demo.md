@@ -14,7 +14,7 @@
   * Behind the scenes, the ticket is saved in db
     * While building, it gets userId from req.currentUser.id 
     * While storing, it gets version property added automatically by mongoose's update-if-current plugin
-  * After the ticket is saved, TicketCreatedPublisher publishes TicketCreatedEvent with subject as 'ticket:created'
+  * After the ticket is saved, *TicketCreatedPublisher* publishes TicketCreatedEvent with subject as 'ticket:created'
   * The listener for this event is Orders service(using TicketCreatedListener)
   * The TicketCreatedListener pulls out id, title and price of the ticket and stores it in db
     * While storing, it adds version and isReserved properties
@@ -26,7 +26,9 @@
   * The Orders service fetches the ticket from the db using the ticketId
   * It checks whether the ticket is reserved or not. If it's reserved, then throws a BadRequestError
   * If it's not reserved, an expiration date is calculated for this Order
-  * Order is built with userId, status, expiresAt and the clicked ticket**Continue from here**
+  * Order is built with userId, status, expiresAt and the clicked ticket
+  * Then while storing, version is automatically added
+  * After saving in the db, *OrderCreatedPublisher* publishes OrderCreatedEvent with subject as 'order:created'
 * The timer will be running in the background after being to that page
 * If the User click on Pay and pays within the Timer expires, the ticket is purchased and it appears in the /orders page
 * The ticket also disappears from the index page
