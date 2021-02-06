@@ -51,7 +51,7 @@
 * title
 * price
 * userId
-#### While storing
+##### While storing
 * id
 * version
 * orderId (optional)
@@ -59,5 +59,13 @@
 ### Order Model
 * ticketId
 * status
-#### While storing
+##### While storing
 * orderId
+
+### Ticket Model in orders service
+* title
+* price
+* id (derived from tickets service's ticket id)
+##### While storing
+* version
+* isReserved (created using ticketSchema.methods)
