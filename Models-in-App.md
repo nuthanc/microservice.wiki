@@ -1,0 +1,26 @@
+### Ticket Model in tickets service
+* title
+* price
+* userId
+##### While storing
+* id
+* version
+* orderId (optional)
+
+### Order Model
+* ticket(ref feature)
+  * **Only ticketId could have been passed, but the whole ticket document was passed for Type Checking**
+  * But internally, Order model stores only the ticketId
+* status
+* expiresAt
+* userId
+##### While storing
+* orderId
+
+### Ticket Model in orders service
+* title
+* price
+* id (derived from tickets service's ticket id)
+##### While storing
+* version
+* isReserved (created using ticketSchema.methods)
