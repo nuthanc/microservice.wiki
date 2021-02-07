@@ -32,7 +32,7 @@
 * Behind the scenes, clicking on Purchase makes a Post request to /api/orders with body as ticketId
 * The Orders service fetches the ticket from the db using the ticketId
 * It checks whether the ticket is reserved or not. If it's reserved, then throws a BadRequestError
-* If it's not reserved, an expiration date is calculated for this Order
+* If it's not reserved, an expiration date is calculated for this Order and is assigned to expiresAt
 * Order is built with userId, status, expiresAt and the clicked ticket
 * Then while storing, version is automatically added and is **saved in db**
 * After saving in the db, **OrderCreatedPublisher** publishes OrderCreatedEvent with properties id(order),status, userId, expiresAt, ticket(object containing id and price) and version
@@ -87,9 +87,36 @@
         * Else order sets is status as Cancelled and saves it to db
         * Then ack message is sent
 ```
-* The timer will be running in the background after being to that page
+* The timer will be running in the background after being to /orders/[orderId]
 ```markdown
-* The timer is 
+* In OrderShow's getInitialProps, order details are fetched from the orderId
+* Then in useEffect timeLeft(state) is set(using setTimeLeft) by substracting expiresAt Date to current Date
+* Then setInterval is run every second for findTimeLeft function
+* Whenever we return a function from useEffect, that function will be invoked when we are gonna navigate away from the Component or rerendered(dependency in the array for rerendered)
 ```
 * If the User click on Pay and pays within the Timer expires, the ticket is purchased and it appears in the /orders page
+```markdown
+* StrikeCheckout component is used to Pay
+  * It takes amount(assign order.ticket.price * 100), email(assign currentUser.email), stripekey and token(provides a callback which is used to do doRequest to /api/payments with order id as body and token id is passed as props) as props
+* In /api/payments,
+  * token and orderId is obtained from req.body
+  * order is fetched from db using orderId
+  * If order is not found, NotFoundError is thrown
+  * If order.userId is not equal to req.currentUser.id, then NotAuthorizedError is thrown
+  * If order.status is Cancelled, BadRequestError is thrown
+  * Else, charge is created using stripe
+  * Payment model is built using orderId and stripeId
+  * It is then saved to db
+  * **PaymentCreatedPublisher** publishes PaymentCreatedEvent with properties id(payment), orderId(payment.orderId) and stripeId(payment.stripeId) and then sends the id of the payment as response
+    * **orders PaymentCreatedListener's** onMessage pulls data.orderId and fetches the order
+    * If order is not found, an Error is thrown
+    * Else, order sets its status as Complete and saves it to db
+    * Ack message is then sent
+```
 * The ticket also disappears from the index page
+```markdown
+* In index.js LandingPage's getInitialProps, request is made to /api/tickets
+* In index.ts of tickets, all the tickets with orderId undefined are fetched and is sent back
+```
+
+### Flow for Order Cancellation and Ticket Updation
