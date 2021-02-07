@@ -31,3 +31,9 @@
 * status
 * userId
 * version
+
+### Payments Model in payments service
+* orderId
+* stripeId(charge.id)
+##### While storing
+* id(payments)
