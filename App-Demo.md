@@ -22,7 +22,7 @@
 * Other Users can try to buy the ticket by clicking on View for the corresponding ticket in the index page
 * After clicking on View, it redirects to tickets/[ticketId], where you can purchase the ticket
 * By clicking on Purchase, the User is directed to /orders/[orderId]
-```md
+```markdown
 * Behind the scenes, clicking on Purchase makes a Post request to /api/orders with body as ticketId
 * The Orders service fetches the ticket from the db using the ticketId
 * It checks whether the ticket is reserved or not. If it's reserved, then throws a BadRequestError
