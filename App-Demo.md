@@ -44,7 +44,15 @@
       * The ticket is saved in the db and ack message is sent
     * The **payments OrderCreatedListener's** onMessage pulls out id of order, price, status, userId and version and builds an order
       * The order is **saved in db** and ack message is sent
-    * The **expiration OrderCreatedListener's** *continue from here*
+    * The **expiration OrderCreatedListener's** onMessage pulls expiresAt property and calculates the delay
+      * Then the orderId with the delay is added to the expirationQueue
+      * Bull's usecase is for jobs like this(Workflow: Bull -> Job -> Redis -> Worker Server)
+      * Redis is fantastics for jobs(things scheduled for some point in time)
+      * Flow:
+        * 'order:created' -> Expiration Service(expirationQueue with bull) -> Code to enqueue a job -> Redis Server(List of jobs with type 'order:expiration') -> Job orderId -> Expiration Service(expirationQueue) -> Code to process a job -> expiration:complete(for orderId)
+      * The orderId will be stored in the Redis server
+      * After the expiration is complete, the expirationQueue is processed
+      * While processing, **ExpirationCompletePublisher** publishes ExpirationCompletedEvent with property orderId
 * The timer will be running in the background after being to that page
 * If the User click on Pay and pays within the Timer expires, the ticket is purchased and it appears in the /orders page
 * The ticket also disappears from the index page
