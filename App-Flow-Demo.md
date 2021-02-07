@@ -119,4 +119,18 @@
 * In index.ts of tickets, all the tickets with orderId undefined are fetched and is sent back
 ```
 
-### Flow for Order Cancellation and Ticket Updation
+### Flow for Ticket Updation
+* For ticket updation, PUT request to /api/ticket/:id
+* ticket is fetched from db using req.params.id
+* If ticket is not found, NotFoundError thrown
+* If ticket's orderId property is set, BadRequestError is thrown
+* If ticket's userId != req.currentUser.id, then NotAuthorizedError is thrown
+* Else ticket's title and price are set from req.body and is saved to db
+* **TicketUpdatedPublisher** publishes TicketUpdatedEvent with properties id(ticket), title, price, userId and version
+* The listener for this event is **Orders service**(using **TicketUpdatedListener** which starts listening in index.ts)
+  * The **orders TicketUpdatedListener's** onMessage provides data to ticket model's(ticket model in orders service) findByEvent
+    * The findByEvent method pulls out id and version and assigns to event object
+    * Then using this id(event.id) and version(event.version - 1), the ticket is fetched from the db and returned
+  * If ticket is not found, an Error is thrown
+  * Else the title and price is pulled out of the data and is set on the ticket
+  * The ticket is saved in the db and ack message is sent
