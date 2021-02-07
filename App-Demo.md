@@ -1,4 +1,4 @@
-### App Demo
+### App Demo Flow
 
 * In the index page, all the tickets are listed
   * This is from Next's index.js page
@@ -53,6 +53,33 @@
       * The orderId will be stored in the Redis server
       * After the expiration is complete, the expirationQueue is processed
       * While processing, **ExpirationCompletePublisher** publishes ExpirationCompletedEvent with property orderId
+        * The listener for this event is **Orders service**(using **ExpirationCompleteListener** which starts listening in index.ts) 
+        * The **orders ExpirationCompleteListener's** onMessage pulls out orderId from data
+        * Using orderId, the order is fetched from db and the ticket is populated
+        * If the order is not found, an Error is thrown
+        * If the order status is Complete, then ack message is sent
+        * Else the order sets its status as Cancelled and saves it to db
+        * Then **OrderCancelledPublisher** publishes OrderCancelledEvent with properties id(order), version(order), ticket(object containing id) after which ack message is sent
+          * The listeners for this event are **Tickets and Payments services**(using **OrderCancelledListener** which starts listening in index.ts)
+          * The **tickets OrderCancelledListener's** onMessage pulls out id(data.ticket.id)
+            * Using the ticket id, the ticket is fetched
+            * If there is no ticket, an Error is thrown
+            * Else, the ticket sets orderId property as undefined
+            * The ticket is then saved to the db
+            * Then the **TicketUpdatedPublisher** publishes TicketUpdatedEvent with properties id(ticket), price, title, userId, orderId and version(ticket)
+            * The listener for this event is **Orders service**(using **TicketUpdatedListener** which starts listening in index.ts)
+            * The **orders TicketUpdatedListener's** onMessage provides data to ticket model's(ticket model in orders service) findByEvent
+              * The findByEvent method pulls out id and version and assigns to event object
+              * Then using this id(event.id) and version(event.version - 1), the ticket is fetched from the db and returned
+            * If ticket is not found, an Error is thrown
+            * Else the title and price is pulled out of the data and is set on the ticket
+            * The ticket is saved in the db and ack message is sent
+          * The **payments OrderCancelledListener's** onMessage pulls out id(order) and version(data.version - 1)
+          * Using this, order is fetched from db
+          * If order is not found, an Error is thrown
+          * Else order sets is status as Cancelled and saves it to db
+          * Then ack message is sent
 * The timer will be running in the background after being to that page
+  * The timer is 
 * If the User click on Pay and pays within the Timer expires, the ticket is purchased and it appears in the /orders page
 * The ticket also disappears from the index page
