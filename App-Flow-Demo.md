@@ -22,6 +22,8 @@
 * After the ticket is saved, **TicketCreatedPublisher** publishes TicketCreatedEvent with properties id(ticket), title, price, userId and version
 * The listener for this event is **Orders service**(using **TicketCreatedListener** which starts listening in index.ts)
 * The **orders TicketCreatedListener's** onMessage pulls out id, title and price of the ticket and stores it in db
+  * It doesn't pull userId because it doesn't matter who created the ticket, but who ordered the ticket matters
+  * Also version is added automatically by the plugin
   * While storing, it adds version and isReserved properties
 * After this, it sends an ack message(Ack to NATS that event received)
 ```
