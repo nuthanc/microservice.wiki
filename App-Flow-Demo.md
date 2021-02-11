@@ -9,7 +9,7 @@
 ```
 * In the Header, we have Sell Tickets, My Orders and Sign Out
 ```markdown
-* To have a common header in all the pages, we use Header in _app.js and all the other components are wrapped within the Header
+* To have a common header in all the pages, we use Header in _app.js and all the other components are present after the Header
 * If the user isn't logged in, the Header shows only Sign Up(/auth/signup in client) and Sign In(/auth/signin in client)
 * More details in **Auth-flow**
 ```
