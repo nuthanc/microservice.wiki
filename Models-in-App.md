@@ -23,6 +23,7 @@
 * userId
 ##### While storing
 * orderId
+* version
 
 ### Ticket Model in orders service
 * title
