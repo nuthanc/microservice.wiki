@@ -1,3 +1,10 @@
+### User Model
+* email
+* password
+#### While storing
+* id
+* password is hashed(While sending back the Response, password is deleted from it)
+
 ### Ticket Model in tickets service
 * title
 * price
