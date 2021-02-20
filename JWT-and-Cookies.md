@@ -4,7 +4,7 @@
 * Communication of JWT from Browser to Server via 3 ways
   * In the Request Headers' **Authorization** field
   * In the Request Body's **token** field
-  * IN the Request Headers' **Cookie** field
+  * IN the Request Headers' **Cookie** field(Only this is possible during Server Side Rendering)
 
 ### Difference between Cookies and JWT's
 
