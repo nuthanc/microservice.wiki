@@ -17,3 +17,8 @@
 * When the server sends a Response to the Browser, it can include **Set-Cookie** and a value for that in Headers of Response
 * That value in Set-Cookie is automatically stored in the Browser
 * When the Browser makes a follow-up request to the same Domain and port, it includes the Cookie automatically in the Request Header's **Cookie field**
+
+### req.session
+
+* req.session is an object created by cookie-session middleware
+* Any information we store inside will be serialized and stored inside the cookie
