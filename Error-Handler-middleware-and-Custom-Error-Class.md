@@ -31,3 +31,25 @@ export const errorHandler = (
   res.status(400).send({ errors: [{ message: 'Something went wrong' }] });
 };
 ```
+
+### CustomError
+
+* Create CustomError Abstract class(subclass of Error) with serializeErrors method and statusCode property
+* Abstract class: is a restricted class that cannot be used to create objects (to access it, it must be inherited from another class)
+* abstract property to make it as compulsory property in subclass
+
+```ts
+// custom-error.ts in common/src/errors
+export abstract class CustomError extends Error {
+  abstract statusCode: number;
+
+  constructor(message: string) {
+    super(message);
+
+    Object.setPrototypeOf(this, CustomError.prototype);
+  }
+
+  abstract serializeErrors(): { message: string; field?: string }[];
+}
+
+```
