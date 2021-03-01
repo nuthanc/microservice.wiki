@@ -2,8 +2,16 @@
 
 * Only requirement for being error-handling middleware is having 4 arguments with the correct order
 * Very important goal: Consistent error message
-* Wire error-handler to index.ts of various services
+* Wire error-handler to index.ts or app.ts of various services
+```ts
+app.use(errorHandler);
+```
 * Then in signup.ts(auth service), throw an Error instead of sending the error as response(For consistent structured error response)
+```ts
+if (existingUser) {
+      throw new BadRequestError('Email in use');
+}
+```
 * When Error is thrown, it's **automatically picked up by that error-handler middleware**
 ```ts
 // error-handler.ts
