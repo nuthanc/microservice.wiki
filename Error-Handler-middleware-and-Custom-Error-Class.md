@@ -96,7 +96,6 @@ export class RequestValidationError extends CustomError {
   }
 }
 ```
-
 ```ts
 // validate-request.ts in common/src/moddlewares
 import { Request, Response, NextFunction } from 'express';
@@ -111,6 +110,7 @@ export const validateRequest = (
   const errors = validationResult(req);
 
   if (!errors.isEmpty()) {
+    // .array() Returns: an array of validation errors.
     throw new RequestValidationError(errors.array());
   }
 
