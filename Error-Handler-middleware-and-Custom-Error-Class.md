@@ -37,6 +37,7 @@ export const errorHandler = (
 * Create CustomError Abstract class(subclass of Error) with serializeErrors method and statusCode property
 * Abstract class: is a restricted class that cannot be used to create objects (to access it, it must be inherited from another class)
 * abstract property to make it as compulsory property in subclass
+* If we are extending a built-in class, we need to use Object.setPrototypeOf
 
 ```ts
 // custom-error.ts in common/src/errors
@@ -69,6 +70,29 @@ export class NotAuthorizedError extends CustomError {
 
   serializeErrors() {
     return [{ message: 'Not Authorized' }];
+  }
+}
+```
+
+```ts
+// request-validation-error.ts in common/src/errors
+import { ValidationError } from 'express-validator';
+import { CustomError } from './custom-error';
+
+export class RequestValidationError extends CustomError {
+  statusCode = 400;
+
+  constructor(public errors: ValidationError[]) {
+    super('Invalid request parameters'); // Only for logging purpose
+
+    // Only because we are extending a built-in class
+    Object.setPrototypeOf(this, RequestValidationError.prototype);
+  }
+
+  serializeErrors() {
+    return this.errors.map((err) => {
+      return { message: err.msg, field: err.param };
+    });
   }
 }
 ```
