@@ -75,6 +75,61 @@ export class NotAuthorizedError extends CustomError {
 ```
 
 ```ts
+// auth/src/routes/sigin.ts
+
+import express, { Request, Response } from 'express';
+import { body } from 'express-validator';
+import { validateRequest, BadRequestError} from '@rztickets/common';
+import { User } from '../models/user';
+import { Password } from '../services/password';
+import jwt from 'jsonwebtoken';
+
+
+const router = express.Router();
+
+router.post(
+  '/api/users/signin',
+  [
+    body('email').isEmail().withMessage('Email must be valid'),
+    body('password')
+      .trim()
+      .notEmpty()
+      .withMessage('You must supply a password'),
+  ],
+  validateRequest,
+  async (req: Request, res: Response) => {
+    const { email, password } = req.body;
+
+    const existingUser = await User.findOne({ email });
+    if (!existingUser) {
+      throw new BadRequestError('Invalid credentials');
+    }
+.......
+```
+
+```ts
+// validate-request.ts in common/src/middlewares
+import { Request, Response, NextFunction } from 'express';
+import { validationResult } from 'express-validator';
+import { RequestValidationError } from '../errors/request-validation-error';
+
+export const validateRequest = (
+  req: Request,
+  res: Response,
+  next: NextFunction
+) => {
+  const errors = validationResult(req);
+
+  if (!errors.isEmpty()) {
+    // .array() Returns: an array of validation errors.
+    throw new RequestValidationError(errors.array());
+  }
+
+  next();
+};
+```
+
+```ts
 // request-validation-error.ts in common/src/errors
 import { ValidationError } from 'express-validator';
 import { CustomError } from './custom-error';
@@ -96,24 +151,5 @@ export class RequestValidationError extends CustomError {
   }
 }
 ```
-```ts
-// validate-request.ts in common/src/moddlewares
-import { Request, Response, NextFunction } from 'express';
-import { validationResult } from 'express-validator';
-import { RequestValidationError } from '../errors/request-validation-error';
 
-export const validateRequest = (
-  req: Request,
-  res: Response,
-  next: NextFunction
-) => {
-  const errors = validationResult(req);
 
-  if (!errors.isEmpty()) {
-    // .array() Returns: an array of validation errors.
-    throw new RequestValidationError(errors.array());
-  }
-
-  next();
-};
-```
